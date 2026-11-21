@@ -38,5 +38,4 @@ export default function LoginPage({
       </p>
     </main>
   );
-  redirect(`/verify?email=${encodeURIComponent(email)}`);
 }
