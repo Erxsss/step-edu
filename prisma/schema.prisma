@@ -6,32 +6,38 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
-enum weekdays{
-  Monday 
-  Tuesday 
-  Wednesday 
+
+enum weekdays {
+  Monday
+  Tuesday
+  Wednesday
   Thursday
-  Friday 
-  Saturday 
+  Friday
+  Saturday
   Sunday
 }
-model User{
-  id String @id @db.Uuid
-  email String? @unique
+
+model User {
+  id          String     @id @db.Uuid
+  email       String?    @unique
   displayName String
-  daysTodo daysTodo[]
+  daysTodo    daysTodo[]
 }
-model daysTodo{
-  id String @id @default(nanoid())
-  userId String
-  user User @relation(fields: [userId], references: [id])
-  weekday weekdays
+
+model daysTodo {
+  id        String      @id @default(nanoid())
+  userId    String      @db.Uuid
+  user      User        @relation(fields: [userId], references: [id])
+  weekday   weekdays
   dailyTodo dailyTodo[]
+  
+  @@unique([userId, weekday])
 }
-model dailyTodo{
-  id String @id @default(nanoid())
-  dayId String
-  daysTodo daysTodo @relation(fields: [dayId], references: [id])
-  name String
-  isDone Boolean @default(false)
+
+model dailyTodo {
+  id       String   @id @default(nanoid())
+  dayId    String
+  daysTodo daysTodo @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  name     String
+  isDone   Boolean  @default(false)
 }
