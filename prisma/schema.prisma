@@ -6,9 +6,32 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
-model TestNote {
-  id        String   @id @default(uuid())
-  title     String
-  content   String?
-  createdAt DateTime @default(now())
+enum weekdays{
+  Monday 
+  Tuesday 
+  Wednesday 
+  Thursday
+  Friday 
+  Saturday 
+  Sunday
+}
+model User{
+  id String @id @db.Uuid
+  email String? @unique
+  displayName String
+  daysTodo daysTodo[]
+}
+model daysTodo{
+  id String @id @default(nanoid())
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  weekday weekdays
+  dailyTodo dailyTodo[]
+}
+model dailyTodo{
+  id String @id @default(nanoid())
+  dayId String
+  daysTodo daysTodo @relation(fields: [dayId], references: [id])
+  name String
+  isDone Boolean @default(false)
 }
