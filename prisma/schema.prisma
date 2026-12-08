@@ -29,6 +29,7 @@ model User {
   role roles @default(teacher)
   daysTodo    daysTodo[]
   goals Goal[]
+  notes Notes[]
 }
 model Goal{
   id String @id @default(nanoid())
@@ -36,7 +37,7 @@ model Goal{
   timeline String
   description String?
   isDone Boolean @default(false)
-  userId String
+  userId String @db.Uuid
   user User @relation(fields: [userId], references: [id])
   subgoals SubGoal[]
 }
@@ -49,13 +50,18 @@ model SubGoal{
 }
 model daysTodo {
   id        String      @id @default(nanoid())
-  userId    String    
+  userId    String    @db.Uuid
   user      User        @relation(fields: [userId], references: [id])
   weekday   weekdays
   dailyTodo dailyTodo[]
   @@unique([userId, weekday])
 }
-
+model Notes{
+  id String @id @default(nanoid())
+  name String?
+  userId String @db.Uuid @unique
+  user User @relation(fields: [userId], references: [id])
+}
 model dailyTodo {
   id       String   @id @default(nanoid())
   dayId    String
