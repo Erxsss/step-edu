@@ -16,21 +16,43 @@ enum weekdays {
   Saturday
   Sunday
 }
+enum roles{
+  student
+  teacher
+  admin
+}
 
 model User {
   id          String     @id @db.Uuid
   email       String?    @unique
   displayName String
+  role roles @default(teacher)
   daysTodo    daysTodo[]
+  goals Goal[]
 }
-
+model Goal{
+  id String @id @default(nanoid())
+  name String 
+  timeline String
+  description String?
+  isDone Boolean @default(false)
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  subgoals SubGoal[]
+}
+model SubGoal{
+  id String @id @default(nanoid())
+  name String
+  isDone Boolean @default(false)
+  goalId String
+  goal Goal @relation(fields: [goalId], references: [id])
+}
 model daysTodo {
   id        String      @id @default(nanoid())
-  userId    String      @db.Uuid
+  userId    String    
   user      User        @relation(fields: [userId], references: [id])
   weekday   weekdays
   dailyTodo dailyTodo[]
-  
   @@unique([userId, weekday])
 }
 
