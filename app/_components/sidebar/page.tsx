@@ -68,8 +68,8 @@ export function AppSidebar({ user }: { user: User }) {
     <>
       {/* Desktop and tablet */}
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-[#E8E3D6] bg-[#F9F6EE] text-[#1F1E1B] md:flex lg:w-64">
-        <div className="px-6 pb-4 pt-6 text-lg font-semibold tracking-tight">
-          ERX
+        <div className="px-6 pb-4 pt-6 text-2xl font-semibold tracking-tight">
+          Step Education
         </div>
 
         <nav
