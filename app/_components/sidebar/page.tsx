@@ -1,39 +1,41 @@
-'use client'
+"use client";
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   CalendarDays,
   ChevronRight,
+  LayoutDashboardIcon,
   ListChecks,
   NotebookPen,
   Target,
   Users,
   type LucideIcon,
-} from 'lucide-react'
+} from "lucide-react";
 
-type NavItem = { label: string; href: string; icon: LucideIcon }
+type NavItem = { label: string; href: string; icon: LucideIcon };
 
-type User = { name: string; email?: string; avatarUrl?: string }
+type User = { name: string; email?: string; avatarUrl?: string };
 
 const sections: { title: string; items: NavItem[] }[] = [
   {
-    title: 'Community',
-    items: [{ label: 'Community', href: '/community', icon: Users }],
+    title: "Community",
+    items: [{ label: "Community", href: "/community", icon: Users }],
   },
   {
-    title: 'Dashboard',
+    title: "Dashboard",
     items: [
-      { label: 'Calendar', href: '/calendar', icon: CalendarDays },
-      { label: 'Goals', href: '/goals', icon: Target },
-      { label: 'Routine', href: '/routine', icon: ListChecks },
-      { label: 'Notes', href: '/notes', icon: NotebookPen },
+      { label: "Dashboard", href: "/dashboard", icon: LayoutDashboardIcon },
+      { label: "Calendar", href: "/calendar", icon: CalendarDays },
+      { label: "Goals", href: "/goals", icon: Target },
+      { label: "Routine", href: "/routine", icon: ListChecks },
+      { label: "Notes", href: "/notes", icon: NotebookPen },
     ],
   },
-]
+];
 
 const focusRing =
-  'outline-none focus-visible:ring-2 focus-visible:ring-[#56705A]'
+  "outline-none focus-visible:ring-2 focus-visible:ring-[#56705A]";
 
 function Avatar({ user, className }: { user: User; className: string }) {
   if (user.avatarUrl) {
@@ -44,7 +46,7 @@ function Avatar({ user, className }: { user: User; className: string }) {
         alt=""
         className={`shrink-0 rounded-full object-cover ${className}`}
       />
-    )
+    );
   }
 
   return (
@@ -52,15 +54,15 @@ function Avatar({ user, className }: { user: User; className: string }) {
       aria-hidden="true"
       className={`flex shrink-0 items-center justify-center rounded-full bg-[#E6ECE3] font-medium text-[#56705A] ${className}`}
     >
-      {user.name.trim().charAt(0).toUpperCase() || '?'}
+      {user.name.trim().charAt(0).toUpperCase() || "?"}
     </span>
-  )
+  );
 }
 
 export function AppSidebar({ user }: { user: User }) {
-  const pathname = usePathname()
+  const pathname = usePathname();
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`)
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
@@ -81,23 +83,23 @@ export function AppSidebar({ user }: { user: User }) {
               </p>
               <ul className="space-y-1">
                 {section.items.map(({ label, href, icon: Icon }) => {
-                  const active = isActive(href)
+                  const active = isActive(href);
                   return (
                     <li key={href}>
                       <Link
                         href={href}
-                        aria-current={active ? 'page' : undefined}
+                        aria-current={active ? "page" : undefined}
                         className={`flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors duration-200 ${focusRing} ${
                           active
-                            ? 'bg-[#E6ECE3] text-[#56705A]'
-                            : 'text-[#6B675F] hover:bg-[#FFFDF8] hover:text-[#1F1E1B]'
+                            ? "bg-[#E6ECE3] text-[#56705A]"
+                            : "text-[#6B675F] hover:bg-[#FFFDF8] hover:text-[#1F1E1B]"
                         }`}
                       >
                         <Icon className="size-[18px]" aria-hidden="true" />
                         {label}
                       </Link>
                     </li>
-                  )
+                  );
                 })}
               </ul>
             </div>
@@ -111,9 +113,9 @@ export function AppSidebar({ user }: { user: User }) {
           <Link
             href="/settings"
             aria-label={`Account settings for ${user.name}`}
-            aria-current={isActive('/settings') ? 'page' : undefined}
+            aria-current={isActive("/settings") ? "page" : undefined}
             className={`group flex items-center gap-3 rounded-xl p-2 transition-colors duration-200 ${focusRing} ${
-              isActive('/settings') ? 'bg-[#E6ECE3]' : 'hover:bg-[#FFFDF8]'
+              isActive("/settings") ? "bg-[#E6ECE3]" : "hover:bg-[#FFFDF8]"
             }`}
           >
             <Avatar user={user} className="size-9 text-sm" />
@@ -142,16 +144,16 @@ export function AppSidebar({ user }: { user: User }) {
       >
         {[
           ...sections.flatMap((s) => s.items),
-          { label: 'Profile', href: '/settings', icon: null },
+          { label: "Profile", href: "/settings", icon: null },
         ].map(({ label, href, icon: Icon }) => {
-          const active = isActive(href)
+          const active = isActive(href);
           return (
             <Link
               key={href}
               href={href}
-              aria-current={active ? 'page' : undefined}
+              aria-current={active ? "page" : undefined}
               className={`flex min-w-0 flex-col items-center gap-1 rounded-[10px] py-2 text-[10px] font-medium transition-colors duration-200 ${focusRing} ${
-                active ? 'bg-[#E6ECE3] text-[#56705A]' : 'text-[#6B675F]'
+                active ? "bg-[#E6ECE3] text-[#56705A]" : "text-[#6B675F]"
               }`}
             >
               {Icon ? (
@@ -161,9 +163,9 @@ export function AppSidebar({ user }: { user: User }) {
               )}
               <span className="max-w-full truncate">{label}</span>
             </Link>
-          )
+          );
         })}
       </nav>
     </>
-  )
+  );
 }
