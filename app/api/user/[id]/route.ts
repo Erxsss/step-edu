@@ -7,10 +7,12 @@ export const POST = async (
 ) => {
   const { id } = await params;
   const body = await req.json();
+  
   const createdUser = await prisma.user.create({
     data: {
       email: body.email,
       displayName: body.displayName,
+      id: body.id,
     },
   });
   return NextResponse.json(createdUser);
