@@ -9,18 +9,13 @@ export async function createClient() {
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {
       cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet) {
+        getAll: () => cookieStore.getAll(),
+        setAll: (list) => {
           try {
-            cookiesToSet.forEach(({ name, value, options }) =>
+            list.forEach(({ name, value, options }) =>
               cookieStore.set(name, value, options),
             );
-          } catch {
-            // Called from a Server Component: safe to ignore,
-            // the proxy/middleware refreshes the session.
-          }
+          } catch {}
         },
       },
     },

@@ -2,14 +2,13 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { signUp } from "@/app/auth/actions";
 
-
 export default function SignupPage({
   searchParams,
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6">
+    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 p-6 ml-[300px]">
       <h1 className="text-2xl font-semibold">Create account</h1>
       <form action={signUp} className="flex flex-col gap-3">
         <input

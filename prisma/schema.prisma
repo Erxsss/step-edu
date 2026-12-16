@@ -58,7 +58,7 @@ model daysTodo {
 }
 model Notes{
   id String @id @default(nanoid())
-  name String?
+  note String
   userId String @db.Uuid @unique
   user User @relation(fields: [userId], references: [id])
 }

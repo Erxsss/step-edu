@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 export const POST = async (
   req: NextRequest,
@@ -7,13 +7,23 @@ export const POST = async (
 ) => {
   const { userId } = await params;
   const body = await req.json();
-  const createNote = await prisma.notes.create({
+  const createdNote = await prisma.notes.create({
     data: {
-      name: body.name,
+      note: body.note,
+      userId,
     },
   });
+  return NextResponse.json(createdNote);
 };
-export const GET = (
+export const GET = async (
   req: NextRequest,
   { params }: { params: Promise<{ userId: string }> },
-) => {};
+) => {
+  const { userId } = await params;
+  const allNotes = await prisma.notes.findMany({
+    where: {
+      userId,
+    },
+  });
+  return NextResponse.json(allNotes);
+};
