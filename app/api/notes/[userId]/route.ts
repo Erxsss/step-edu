@@ -7,6 +7,8 @@ export const POST = async (
 ) => {
   const { userId } = await params;
   const body = await req.json();
+  console.log("body:", body);
+
   const createdNote = await prisma.notes.create({
     data: {
       note: body.note,
@@ -20,6 +22,7 @@ export const GET = async (
   { params }: { params: Promise<{ userId: string }> },
 ) => {
   const { userId } = await params;
+  console.log("userId:", userId);
   const allNotes = await prisma.notes.findMany({
     where: {
       userId,
