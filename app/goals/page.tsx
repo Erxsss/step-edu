@@ -1,7 +1,7 @@
 "use client";
 import { useUser } from "@/providers/AuthProviders";
 import { redirect } from "next/navigation";
-import { useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 type goal = {
   id: string;
   name: string;
@@ -21,13 +21,30 @@ export default function Home() {
   const [goals, setGoals] = useState<goal[]>([]);
   const [subgoals, setSubGoals] = useState<subgoal[]>([]);
   const [input, setInput] = useState({
-    name: "test",
-    timeline: "test",
-    description: "test",
+    name: "",
+    timeline: "",
+    description: "",
   });
   const [subInput, setSubInput] = useState({
-    name: "test",
+    name: "",
   });
+  const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
+    const { value, name } = e.target;
+    if (name == "name") {
+      setInput((prev) => ({ ...prev, name: value }));
+    }
+    if (name == "timeline") {
+      setInput((prev) => ({ ...prev, timeline: value }));
+    }
+    if (name == "description") {
+      setInput((prev) => ({ ...prev, description: value }));
+    }
+  };
+  const fetchGoals = async () => {
+    const res = await fetch(`/api/goal/${user.id}`);
+    const data = await res.json();
+    setGoals(data);
+  };
   useEffect(() => {
     const fetchGoals = async () => {
       const res = await fetch(`/api/goal/${user.id}`);
@@ -37,7 +54,7 @@ export default function Home() {
     fetchGoals();
   }, []);
   const createGoal = async () => {
-    await fetch(`/api/goal/${user.id}`, {
+    const res = await fetch(`/api/goal/${user.id}`, {
       method: "POST",
       body: JSON.stringify({
         name: input.name,
@@ -45,6 +62,9 @@ export default function Home() {
         description: input.description,
       }),
     });
+    if (res.ok) {
+      fetchGoals();
+    }
   };
   const createSubGoal = async () => {
     await fetch(`/api/subgoals/LDNEjeIWs1ZjVIauTzlE6`, {
@@ -57,8 +77,9 @@ export default function Home() {
   console.log(goals);
   return (
     <div>
-      <button onClick={() => createGoal()}>create</button>
-      <button onClick={() => createSubGoal()}>createss</button>
+      <div>
+        
+      </div>
     </div>
   );
 }
